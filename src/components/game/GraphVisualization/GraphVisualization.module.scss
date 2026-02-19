@@ -1,0 +1,130 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.graphVisualization {
+  background: $color-surface-elevated;
+  border: 1px solid $color-border-light;
+  border-radius: $border-radius-md;
+  padding: $spacing-sm;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.svgContainer {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  svg {
+    max-width: 100%;
+    max-height: 100%;
+    height: auto;
+  }
+}
+
+.node {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.nodeCircle {
+  fill: $color-background;
+  stroke: $color-border;
+  stroke-width: 2;
+  transition: all 0.2s ease;
+  
+  .node:hover & {
+    stroke: $color-primary;
+    stroke-width: 2.5;
+  }
+  
+  .node.current & {
+    fill: $color-primary;
+    stroke: $color-primary;
+  }
+  
+  .node.visited & {
+    fill: $color-accent;
+    stroke: $color-accent;
+  }
+  
+  .node.solution & {
+    fill: $color-success;
+    stroke: $color-success;
+  }
+}
+
+.nodeText {
+  fill: $color-text-primary;
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+  user-select: none;
+  
+  .node.current &,
+  .node.visited &,
+  .node.solution & {
+    fill: white;
+  }
+}
+
+.edge {
+  stroke: $color-border;
+  stroke-width: 2;
+  fill: none;
+  
+  &.solutionEdge {
+    stroke: $color-success;
+    stroke-width: 3;
+    stroke-dasharray: 5, 5;
+  }
+}
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: $spacing-md;
+  padding: $spacing-xs 0;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 0.75rem;
+  color: $color-text-secondary;
+}
+
+.legendCircle {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  
+  &.current {
+    background: $color-primary;
+  }
+  
+  &.visited {
+    background: $color-accent;
+  }
+  
+  &.unvisited {
+    background: $color-background;
+    border: 2px solid $color-border;
+  }
+}

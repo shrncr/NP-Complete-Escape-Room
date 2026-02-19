@@ -1,0 +1,247 @@
+/**
+ * Button Component Styles - Airbnb-Inspired Light Design
+ *
+ * Clean, minimal button styling following Airbnb's design principles.
+ * Subtle interactions with clear visual hierarchy.
+ */
+
+@import '../../../styles/variables';
+@import '../../../styles/mixins';
+
+.button {
+  @include button-reset;
+  @include focus-visible;
+
+  // Layout
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-2;
+  position: relative;
+  
+  // Spacing
+  padding: $spacing-3 $spacing-6;
+  
+  // Typography
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  
+  // Visual
+  border-radius: $border-radius;
+  border: 1px solid transparent;
+  cursor: pointer;
+  
+  // Transitions
+  transition: all $duration-200 $ease-out;
+  
+  // Hover state
+  &:hover:not(.disabled) {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+  
+  // Active state
+  &:active:not(.disabled) {
+    transform: translateY(0);
+    box-shadow: $shadow-sm;
+  }
+  
+  // Disabled state
+  &.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // ============================================================================
+  // Variants
+  // ============================================================================
+
+  &.primary {
+    background: $color-primary;
+    color: $color-text-inverse;
+    box-shadow: $shadow-sm;
+    
+    &:hover:not(.disabled) {
+      background: $color-primary-dark;
+      box-shadow: $shadow-md;
+    }
+    
+    &:active:not(.disabled) {
+      background: $color-primary-dark;
+      box-shadow: $shadow-sm;
+    }
+  }
+
+  &.secondary {
+    background: $color-background;
+    color: $color-text-primary;
+    border-color: $color-border;
+    box-shadow: none;
+    
+    &:hover:not(.disabled) {
+      background: $color-surface-elevated;
+      border-color: $color-text-primary;
+      box-shadow: $shadow-sm;
+    }
+    
+    &:active:not(.disabled) {
+      background: $color-surface-elevated;
+    }
+  }
+
+  &.danger {
+    background: $color-danger;
+    color: $color-text-inverse;
+    box-shadow: $shadow-sm;
+    
+    &:hover:not(.disabled) {
+      background: $color-danger-light;
+      box-shadow: $shadow-md;
+    }
+    
+    &:active:not(.disabled) {
+      background: $color-danger-light;
+      box-shadow: $shadow-sm;
+    }
+  }
+  
+  &.success {
+    background: $color-success;
+    color: $color-text-inverse;
+    box-shadow: $shadow-sm;
+    
+    &:hover:not(.disabled) {
+      background: $color-success-light;
+      box-shadow: $shadow-md;
+    }
+    
+    &:active:not(.disabled) {
+      background: $color-success-light;
+      box-shadow: $shadow-sm;
+    }
+  }
+  
+  &.outline {
+    background: transparent;
+    color: $color-primary;
+    border-color: $color-primary;
+    
+    &:hover:not(.disabled) {
+      background: rgba($color-primary, 0.05);
+      border-color: $color-primary-dark;
+      color: $color-primary-dark;
+    }
+    
+    &:active:not(.disabled) {
+      background: rgba($color-primary, 0.1);
+    }
+  }
+  
+  &.ghost {
+    background: transparent;
+    color: $color-text-secondary;
+    border-color: transparent;
+    
+    &:hover:not(.disabled) {
+      background: $color-surface-elevated;
+      color: $color-text-primary;
+    }
+    
+    &:active:not(.disabled) {
+      background: $color-border-light;
+    }
+  }
+
+  // ============================================================================
+  // Sizes
+  // ============================================================================
+
+  &.small {
+    padding: $spacing-2 $spacing-4;
+    font-size: $font-size-sm;
+    border-radius: $border-radius-md;
+    gap: $spacing-1;
+  }
+
+  &.medium {
+    padding: $spacing-3 $spacing-6;
+    font-size: $font-size-base;
+    border-radius: $border-radius-lg;
+    gap: $spacing-2;
+  }
+
+  &.large {
+    padding: $spacing-4 $spacing-8;
+    font-size: $font-size-lg;
+    border-radius: $border-radius-xl;
+    gap: $spacing-3;
+    font-weight: $font-weight-bold;
+  }
+  
+  // ============================================================================
+  // Icon Support
+  // ============================================================================
+  
+  svg,
+  .icon {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+  }
+  
+  &.iconOnly {
+    padding: $spacing-3;
+    
+    &.small {
+      padding: $spacing-2;
+    }
+    
+    &.large {
+      padding: $spacing-4;
+    }
+  }
+  
+  // ============================================================================
+  // Full Width
+  // ============================================================================
+  
+  &.fullWidth {
+    width: 100%;
+  }
+  
+  // ============================================================================
+  // Loading State
+  // ============================================================================
+  
+  &.loading {
+    position: relative;
+    color: transparent;
+    pointer-events: none;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      width: 1em;
+      height: 1em;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin $duration-700 linear infinite;
+      color: $color-text-inverse;
+    }
+  }
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,110 @@
+/**
+ * SCSS Mixins
+ * 
+ * Reusable style patterns and utilities.
+ * Promotes DRY principles and consistent styling.
+ */
+
+@import './variables';
+
+// ============================================================================
+// Button Reset
+// ============================================================================
+
+@mixin button-reset {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+// ============================================================================
+// Focus Visible (Accessibility)
+// ============================================================================
+
+@mixin focus-visible {
+  &:focus-visible {
+    outline: 2px solid $color-primary-light;
+    outline-offset: 2px;
+  }
+}
+
+// ============================================================================
+// Truncate Text
+// ============================================================================
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ============================================================================
+// Flexbox Utilities
+// ============================================================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ============================================================================
+// Responsive Breakpoints
+// ============================================================================
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == 'xl' {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  }
+}
+
+// ============================================================================
+// Card Style
+// ============================================================================
+
+@mixin card {
+  background: $color-surface;
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+  box-shadow: $shadow-md;
+}
+
+// ============================================================================
+// Visually Hidden (Accessibility)
+// ============================================================================
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

@@ -1,0 +1,23 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.gameStatus {
+  background: $color-surface-elevated;
+  border: 1px solid $color-border-light;
+  border-radius: $border-radius-md;
+  padding: $spacing-sm $spacing-md;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.status {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  margin: 0;
+  
+  strong {
+    color: $color-text-primary;
+    font-weight: 600;
+  }
+}

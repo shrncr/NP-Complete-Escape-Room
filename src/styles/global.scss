@@ -1,0 +1,477 @@
+/**
+ * Global Styles - Airbnb-Inspired Light Design System
+ *
+ * Base styles applied to the entire application.
+ * Clean, light, and minimal aesthetic following Airbnb's design principles.
+ */
+
+@import './variables';
+@import './mixins';
+
+// ============================================================================
+// CSS Reset - Modern Baseline
+// ============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: $font-weight-normal;
+  line-height: $line-height-normal;
+  color: $color-text-primary;
+  background: $color-background;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+}
+
+// Ensure content appears above background and fills viewport
+#root {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+// ============================================================================
+// Typography - Modern Hierarchy
+// ============================================================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  margin-bottom: $spacing-4;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-text-primary;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-extrabold;
+  letter-spacing: $letter-spacing-tighter;
+  color: $color-text-primary;
+  
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-3xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-bold;
+  
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-2xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-semibold;
+  
+  @media (max-width: $breakpoint-md) {
+    font-size: $font-size-xl;
+  }
+}
+
+h4 {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+}
+
+h5 {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+}
+
+h6 {
+  font-size: $font-size-base;
+  font-weight: $font-weight-medium;
+}
+
+p {
+  margin-bottom: $spacing-4;
+  line-height: $line-height-relaxed;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: $transition-colors;
+  position: relative;
+
+  &:hover {
+    color: $color-primary-dark;
+    text-decoration: underline;
+  }
+  
+  &:active {
+    color: $color-primary-dark;
+  }
+
+  &:focus-visible {
+    @include focus-visible;
+  }
+}
+
+strong,
+b {
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+em,
+i {
+  font-style: italic;
+}
+
+code {
+  font-family: $font-family-mono;
+  font-size: 0.875em;
+  padding: $spacing-1 $spacing-2;
+  background: $color-surface-elevated;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-sm;
+  color: $color-primary;
+}
+
+pre {
+  font-family: $font-family-mono;
+  font-size: $font-size-sm;
+  padding: $spacing-4;
+  background: $color-surface-elevated;
+  border: 1px solid $color-border;
+  border-radius: $border-radius;
+  overflow-x: auto;
+  margin-bottom: $spacing-4;
+  
+  code {
+    padding: 0;
+    background: transparent;
+    border: none;
+  }
+}
+
+// ============================================================================
+// Lists
+// ============================================================================
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+// ============================================================================
+// Form Elements
+// ============================================================================
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+button {
+  cursor: pointer;
+  
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+input,
+select,
+textarea {
+  &:focus {
+    outline: none;
+  }
+  
+  &:focus-visible {
+    @include focus-visible;
+  }
+}
+
+// ============================================================================
+// Accessibility - Enhanced
+// ============================================================================
+
+// Skip to main content link
+.skip-link {
+  @include visually-hidden;
+
+  &:focus {
+    position: fixed;
+    top: $spacing-4;
+    left: $spacing-4;
+    z-index: $z-index-tooltip;
+    padding: $spacing-4 $spacing-6;
+    background: $color-primary;
+    color: $color-text-inverse;
+    border-radius: $border-radius-lg;
+    font-weight: $font-weight-semibold;
+    box-shadow: $shadow-xl;
+    width: auto;
+    height: auto;
+    clip: auto;
+    overflow: visible;
+    white-space: normal;
+    animation: slideInDown $duration-300 $ease-out;
+  }
+}
+
+// Focus visible for keyboard navigation
+:focus-visible {
+  @include focus-visible;
+}
+
+// Reduced motion support
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// High contrast mode support
+@media (prefers-contrast: high) {
+  body {
+    background: #fff;
+    color: #000;
+  }
+  
+  a {
+    text-decoration: underline;
+  }
+}
+
+// ============================================================================
+// Utility Classes - Extended
+// ============================================================================
+
+.visually-hidden {
+  @include visually-hidden;
+}
+
+// Text alignment
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+// Text colors
+.text-primary {
+  color: $color-text-primary;
+}
+
+.text-secondary {
+  color: $color-text-secondary;
+}
+
+.text-tertiary {
+  color: $color-text-tertiary;
+}
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.text-accent {
+  color: $color-accent;
+}
+
+.text-success {
+  color: $color-success;
+}
+
+.text-danger {
+  color: $color-danger;
+}
+
+.text-warning {
+  color: $color-warning;
+}
+
+// Font weights
+.font-light {
+  font-weight: $font-weight-light;
+}
+
+.font-normal {
+  font-weight: $font-weight-normal;
+}
+
+.font-medium {
+  font-weight: $font-weight-medium;
+}
+
+.font-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.font-bold {
+  font-weight: $font-weight-bold;
+}
+
+// Container
+.container {
+  max-width: $max-width-container;
+  margin: 0 auto;
+  padding: $spacing-6;
+  
+  @media (max-width: $breakpoint-md) {
+    padding: $spacing-4;
+  }
+}
+
+// ============================================================================
+// Animations
+// ============================================================================
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(255, 56, 92, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 56, 92, 0.3);
+  }
+}
+
+// Animation utility classes
+.animate-fade-in {
+  animation: fadeIn $duration-300 $ease-out;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp $duration-500 $ease-out;
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown $duration-500 $ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn $duration-300 $ease-out;
+}
+
+.animate-pulse {
+  animation: pulse $duration-1000 $ease-in-out infinite;
+}

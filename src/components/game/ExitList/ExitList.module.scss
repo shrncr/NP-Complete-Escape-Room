@@ -1,0 +1,66 @@
+@import '@styles/variables';
+@import '@styles/mixins';
+
+.exitList {
+  background: $color-surface-elevated;
+  border: 1px solid $color-border-light;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+  text-align: center;
+}
+
+.exits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  justify-content: center;
+}
+
+.exitButton {
+  min-width: 80px;
+  padding: $spacing-sm $spacing-md;
+  background: $color-background;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-sm;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $color-text-primary;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover:not(:disabled) {
+    background: $color-primary;
+    color: white;
+    border-color: $color-primary;
+    transform: translateY(-1px);
+  }
+  
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+  
+  &:disabled {
+    background: $color-surface-elevated;
+    color: $color-text-tertiary;
+    border-color: $color-border-light;
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.locked {
+  text-decoration: line-through;
+}
